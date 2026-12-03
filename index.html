@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vinita Lamba · Computational Genomics</title>
+<meta name="description" content="Vinita Lamba, Ph.D. candidate at the University of Arkansas, works on computational genomics, structural and copy-number variation, and gene gain and loss in non-model and human genomes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#14202b; --muted:#5b6876; --line:#e3e8ee; --bg:#fbfcfd; --card:#ffffff;
+    --accent:#0f5e78; --accent-soft:#e6f1f5; --ice:#9fd3e3;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.65;font-size:16px}
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:920px;margin:0 auto;padding:0 24px}
+
+  /* nav */
+  nav{position:sticky;top:0;z-index:10;background:rgba(251,252,253,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  nav .wrap{display:flex;justify-content:space-between;align-items:center;height:58px}
+  nav .brand{font-family:Fraunces,serif;font-weight:600;font-size:18px;color:var(--ink)}
+  nav ul{display:flex;gap:22px;list-style:none}
+  nav ul a{color:var(--muted);font-size:14px;font-weight:500}
+  nav ul a:hover{color:var(--accent);text-decoration:none}
+
+  /* hero */
+  header.hero{padding:84px 0 64px;background:linear-gradient(180deg,#eef6f9 0%,var(--bg) 100%);border-bottom:1px solid var(--line)}
+  .hero h1{font-family:Fraunces,serif;font-weight:600;font-size:clamp(40px,6vw,58px);line-height:1.1;letter-spacing:-.5px}
+  .hero .role{margin-top:14px;font-size:18px;color:var(--muted)}
+  .hero .tags{margin-top:18px;display:flex;flex-wrap:wrap;gap:8px}
+  .tag{background:var(--accent-soft);color:var(--accent);font-size:13px;font-weight:500;padding:5px 12px;border-radius:999px}
+  .links{margin-top:28px;display:flex;flex-wrap:wrap;gap:10px}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:8px;font-size:14px;font-weight:500;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+  .btn:hover{border-color:var(--accent);color:var(--accent);text-decoration:none}
+  .btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+  .btn.primary:hover{background:#0b4a5f;color:#fff}
+  .btn svg{width:16px;height:16px;fill:currentColor}
+
+  /* sections */
+  section{padding:64px 0;border-bottom:1px solid var(--line)}
+  section:last-of-type{border-bottom:none}
+  h2{font-family:Fraunces,serif;font-weight:600;font-size:30px;margin-bottom:26px;letter-spacing:-.3px}
+  h2::after{content:"";display:block;width:44px;height:3px;background:var(--ice);margin-top:10px;border-radius:2px}
+  p + p{margin-top:14px}
+  .lead{font-size:17.5px}
+
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px}
+  .card h3{font-size:16px;font-weight:600;margin-bottom:8px}
+  .card p{font-size:14.5px;color:var(--muted)}
+
+  /* timeline */
+  .item{display:grid;grid-template-columns:170px 1fr;gap:20px;padding:18px 0;border-top:1px solid var(--line)}
+  .item:first-of-type{border-top:none;padding-top:0}
+  .when{font-size:14px;color:var(--muted);font-weight:500}
+  .item h3{font-size:16.5px;font-weight:600}
+  .item .where{color:var(--muted);font-size:14.5px}
+  .item ul{margin:10px 0 0 18px;font-size:15px}
+  .item li{margin-top:6px}
+
+  /* pubs */
+  ol.pubs{list-style:none;counter-reset:p}
+  ol.pubs li{counter-increment:p;position:relative;padding:16px 0 16px 44px;border-top:1px solid var(--line);font-size:15px}
+  ol.pubs li:first-child{border-top:none}
+  ol.pubs li::before{content:counter(p);position:absolute;left:0;top:16px;width:28px;height:28px;border-radius:50%;background:var(--accent-soft);color:var(--accent);font-size:13px;font-weight:600;display:flex;align-items:center;justify-content:center}
+  .pt{font-weight:600;display:block;margin-bottom:3px}
+  .me{font-weight:600;color:var(--ink)}
+  .au{color:var(--muted)}
+  .venue{font-style:italic}
+  .sub{font-size:13px;color:var(--muted);margin-bottom:10px}
+  h3.minor{font-size:15px;text-transform:uppercase;letter-spacing:1px;color:var(--muted);margin:34px 0 8px;font-weight:600}
+
+  ul.plain{list-style:none}
+  ul.plain li{padding:12px 0;border-top:1px solid var(--line);font-size:15px}
+  ul.plain li:first-child{border-top:none}
+  .yr{color:var(--muted);font-size:14px}
+
+  .skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+  .skills .card ul{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+  .skills .card li{font-size:12.5px;background:#f2f5f8;padding:3px 9px;border-radius:6px;color:var(--ink)}
+
+  footer{padding:36px 0;text-align:center;color:var(--muted);font-size:13px}
+
+  @media (max-width:680px){
+    nav ul{display:none}
+    .item{grid-template-columns:1fr;gap:4px}
+    header.hero{padding:56px 0 44px}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#top">Vinita Lamba</a>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#research">Research</a></li>
+      <li><a href="#publications">Publications</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#talks">Talks</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <h1>Vinita Lamba</h1>
+    <p class="role">Ph.D. Candidate, Biological Sciences · University of Arkansas, Fayetteville</p>
+    <div class="tags">
+      <span class="tag">Computational Genomics</span>
+      <span class="tag">Structural &amp; Copy-Number Variation</span>
+      <span class="tag">Transcriptomics &amp; Multi-Omics</span>
+      <span class="tag">Protein Language Models</span>
+    </div>
+    <div class="links">
+      <a class="btn primary" href="cv.pdf" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24"><path d="M12 16l-5-5h3V4h4v7h3l-5 5zm-7 2h14v2H5v-2z"/></svg>Download CV</a>
+      <a class="btn" href="mailto:vlamba@uark.edu">
+        <svg viewBox="0 0 24 24"><path d="M20 4H4a2 2 0 00-2 2v12a2 2 0 002 2h16a2 2 0 002-2V6a2 2 0 00-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>Email</a>
+      <a class="btn" href="https://github.com/vinitamehlawat" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24"><path d="M12 .5a12 12 0 00-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.9 1.2 1.9 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 016 0C17.3 4.7 18.3 5 18.3 5c.7 1.7.3 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0012 .5z"/></svg>GitHub</a>
+      <a class="btn" href="https://orcid.org/0000-0003-3159-2443" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24"><path d="M12 0a12 12 0 100 24 12 12 0 000-24zM7.4 18.2H5.9V7.9h1.5v10.3zM6.6 6.9a1 1 0 110-2 1 1 0 010 2zm11.6 6.1c0 3-2 5.2-5.4 5.2H9.3V7.9h3.5c3.4 0 5.4 2.2 5.4 5.1zm-1.5 0c0-2-1.2-3.7-3.9-3.7h-1.9v7.4h1.9c2.6 0 3.9-1.7 3.9-3.7z"/></svg>ORCID</a>
+      <a class="btn" href="https://www.linkedin.com/in/vinita-lamba-28b431181" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24"><path d="M20.4 2H3.6A1.6 1.6 0 002 3.6v16.8A1.6 1.6 0 003.6 22h16.8a1.6 1.6 0 001.6-1.6V3.6A1.6 1.6 0 0020.4 2zM8 19H5V9.5h3V19zM6.5 8.2a1.7 1.7 0 110-3.5 1.7 1.7 0 010 3.5zM19 19h-3v-4.6c0-1.1 0-2.5-1.5-2.5s-1.8 1.2-1.8 2.4V19h-3V9.5h2.9v1.3a3.2 3.2 0 012.8-1.5c3 0 3.6 2 3.6 4.6V19z"/></svg>LinkedIn</a>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<section id="about">
+  <div class="wrap">
+    <h2>About</h2>
+    <p class="lead">I study how the arrangement of a genome relates to what it can tolerate. That means looking beyond which bases sit at a locus to where a sequence lies, what lies beside it, and whether selection has defended that arrangement or repeatedly let it break.</p>
+    <p>For five years I have worked in non-model genomes, where reference assemblies are scarce and annotation is unreliable. In that setting the first job is to show that an apparent difference between two genomes is biological rather than an artifact of assembly or annotation. My dissertation built the evidence framework needed to make that call before any biological question can be asked (first author, <em>BMC Genomics</em>, 2026).</p>
+    <p>I now want to ask the same question of human genomes, in the regions where variant interpretation still fails because they behave like non-model genomes: segmental duplications, tandem repeat arrays and recently duplicated gene families. Alignment there is ambiguous, paralogs are interchangeable, and annotation is often transferred from sequences that may not be orthologous. These regions hide a measurable share of undiagnosed disease, and they are usually skipped for technical rather than biological reasons. I am currently testing whether protein language model embeddings and predicted structures can assign functional class without alignment.</p>
+    <p>I am a Ph.D. candidate in Biological Sciences at the University of Arkansas, advised by <strong>Dr. Xuan Zhuang</strong>, with expected graduation in <strong>Spring 2027</strong>. My work has produced five peer-reviewed publications (three as first or co-first author) and a book chapter.</p>
+  </div>
+</section>
+
+<section id="research">
+  <div class="wrap">
+    <h2>Research</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>Gene loss &amp; “natural knockouts”</h3>
+        <p>A multi-criterion framework for calling gene presence, absence and copy number genome-wide. It combines whole-genome alignment, orthology, read depth and transcript evidence, and accepts a call only when it reproduces against two independent references. Applied across fifteen genomes of Antarctic notothenioid fishes.</p>
+      </div>
+      <div class="card">
+        <h3>Function without homology</h3>
+        <p>Predicting the functional class of genes born from non-coding sequence that have no detectable homologs, using ESM-2 protein language model embeddings and AlphaFold2/ESMFold structures as features for supervised classifiers.</p>
+      </div>
+      <div class="card">
+        <h3>Convergent protein evolution</h3>
+        <p>How near-identical antifreeze proteins arose independently in unrelated fish lineages, combining sequence analysis, maximum-likelihood phylogenetics and structure prediction (co-first author, <em>MBE</em>, 2024).</p>
+      </div>
+      <div class="card">
+        <h3>Genome assembly &amp; comparative pipelines</h3>
+        <p>Chromosome-level assemblies from PacBio HiFi and Hi-C with manual curation, and reproducible Nextflow/Singularity pipelines for alignment, synteny, orthology and annotation transfer across dozens of species on HPC.</p>
+      </div>
+      <div class="card">
+        <h3>Thermal stress transcriptomics</h3>
+        <p>Bulk RNA-seq of the heat-shock response in paired Arctic and temperate fish species, from read QC through differential expression with negative binomial GLMs and FDR control.</p>
+      </div>
+      <div class="card">
+        <h3>Viral genomics</h3>
+        <p>Endogenous retroviral and LTR elements across bat genomes, and population genomics of ~21,000 SARS-CoV-2 Omicron genomes.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="publications">
+  <div class="wrap">
+    <h2>Publications</h2>
+    <p class="sub">* equal contribution / co-first authorship</p>
+    <ol class="pubs">
+      <li>
+        <span class="pt">Gene loss under constant cold reveals “natural knockout” loci in Antarctic notothenioid fishes</span>
+        <span class="au"><span class="me">V. Lamba</span>, A. J. Alverson, J. M. Daane, X. Zhuang.</span>
+        <span class="venue">BMC Genomics</span> (2026). <a href="https://doi.org/10.1186/s12864-026-13346-x" target="_blank" rel="noopener">DOI</a>
+      </li>
+      <li>
+        <span class="pt">Diverse origins of near-identical antifreeze proteins in unrelated fish lineages provide insights into evolutionary mechanisms of new gene birth and protein sequence convergence</span>
+        <span class="au">N. Rives*, <span class="me">V. Lamba*</span>, C. H. C. Cheng, X. Zhuang.</span>
+        <span class="venue">Molecular Biology and Evolution</span> 41, msae182 (2024). <a href="https://doi.org/10.1093/molbev/msae182" target="_blank" rel="noopener">DOI</a>
+      </li>
+      <li>
+        <span class="pt">Signature of viral fossils: a comparative genomics approach to understand the diversity of endogenous retroviruses in bats</span>
+        <span class="au"><span class="me">V. Lamba</span>, I. Herlekar, D. Chatterjee, K. Patel, K. M. Garg, B. Chattopadhyay.</span>
+        <span class="venue">Virus Research</span> 350, 199484 (2024). <a href="https://doi.org/10.1016/j.virusres.2024.199484" target="_blank" rel="noopener">DOI</a>
+      </li>
+      <li>
+        <span class="pt">Genomic insights into the evolution and demographic history of the SARS-CoV-2 Omicron variant: population genomics approach</span>
+        <span class="au">K. M. Garg, <span class="me">V. Lamba</span>, B. Chattopadhyay.</span>
+        <span class="venue">JMIR Bioinformatics and Biotechnology</span> 4, e40673 (2023). <a href="https://doi.org/10.2196/40673" target="_blank" rel="noopener">DOI</a>
+      </li>
+      <li>
+        <span class="pt">Next-generation sequencing revolutionizes organismal biology research in bats</span>
+        <span class="au">K. M. Garg, <span class="me">V. Lamba</span>, A. Sanyal, P. Dovih, B. Chattopadhyay.</span>
+        <span class="venue">Journal of Molecular Evolution</span> 91, 391–404 (2023).
+      </li>
+    </ol>
+
+    <h3 class="minor">Book chapter</h3>
+    <ul class="plain">
+      <li>S. S. Jadhav, R. Kumari, S. K. Mahtha, R. K. Purama, <span class="me">V. Lamba</span>, G. Yadav. Metabolomics and molecular physiology perspective for drought and salinity stress tolerance. In <span class="venue">Response of Field Crops to Abiotic Stress</span>, 153–166. CRC Press (2022).</li>
+    </ul>
+
+    <h3 class="minor">In preparation</h3>
+    <ul class="plain">
+      <li><span class="me">V. Lamba</span> et al. Inferring gene gain and gene loss in non-model animals: evolutionary insights, shared pitfalls and a common standard of evidence.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <h2>Experience &amp; Education</h2>
+
+    <div class="item">
+      <div class="when">2022 – present</div>
+      <div>
+        <h3>Graduate Research Assistant</h3>
+        <div class="where">University of Arkansas, Fayetteville, USA · Advisor: Dr. Xuan Zhuang</div>
+        <ul>
+          <li>Genomic signatures of cold adaptation in polar fishes: gene loss, copy-number variation, new gene birth and protein convergence.</li>
+          <li>Mentoring undergraduate and junior graduate researchers in comparative genomics and structural analysis (2024–present).</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="item">
+      <div class="when">2021 – 2022</div>
+      <div>
+        <h3>Junior Research Fellow</h3>
+        <div class="where">Ashoka University, New Delhi, India · Supervisor: Dr. Balaji Chattopadhyay</div>
+        <ul>
+          <li>Viral diversity and comparative mammalian genomics: SARS-CoV-2 population genomics and endogenous retroviruses in bats.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="item">
+      <div class="when">2018 – 2021</div>
+      <div>
+        <h3>Junior Research Fellow</h3>
+        <div class="where">National Institute of Plant Genome Research, New Delhi, India · Supervisor: Dr. Gitanjali Yadav</div>
+        <ul>
+          <li>Bioinformatics of epigenomic protein families: Argonaute gene family across plant model species; contributor to the EssoilDB phytochemical knowledgebase.</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3 class="minor">Education</h3>
+    <div class="item">
+      <div class="when">2022 – 2027 (expected)</div>
+      <div><h3>Ph.D., Biological Sciences</h3><div class="where">University of Arkansas, Fayetteville, USA · Dissertation: <em>Identifying genomic signatures of cold adaptation in polar fishes</em></div></div>
+    </div>
+    <div class="item">
+      <div class="when">2013 – 2015</div>
+      <div><h3>M.Sc., Bioinformatics</h3><div class="where">Panjab University, Chandigarh, India</div></div>
+    </div>
+    <div class="item">
+      <div class="when">2010 – 2013</div>
+      <div><h3>B.Sc., Life Sciences</h3><div class="where">Panjab University, Chandigarh, India</div></div>
+    </div>
+
+    <h3 class="minor">Teaching</h3>
+    <div class="item">
+      <div class="when">2023 – present</div>
+      <div><h3>Teaching Assistant</h3><div class="where">University of Arkansas · Laboratory sections for Biology for Majors and Evolutionary Biology</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="talks">
+  <div class="wrap">
+    <h2>Talks &amp; Awards</h2>
+    <h3 class="minor" style="margin-top:0">Presentations</h3>
+    <ul class="plain">
+      <li><strong>Invited talk.</strong> Gene loss under constant cold identifies “natural knockouts” in Antarctic notothenioid fishes. 9th Quest for Orthologs Meeting, University of Lausanne &amp; SIB, Lausanne, Switzerland. <span class="yr">2026</span></li>
+      <li><strong>Contributed talk.</strong> Natural knockouts: decoding the paradox of gene loss in evolution under extreme environments. Evolution 2025, Athens, Georgia, USA. <span class="yr">2025</span></li>
+      <li><strong>Contributed presentation.</strong> Evolutionary mechanisms and adaptive significance of gene loss in Antarctic notothenioids. Regional SICB Meeting, Tulsa, Oklahoma, USA. <span class="yr">2024</span></li>
+      <li><strong>Poster.</strong> EssoilDB: a semantic knowledgebase of plant essential oils. Open Plant Forum, Cambridge, UK. <span class="yr">2019</span></li>
+    </ul>
+
+    <h3 class="minor">Fellowships &amp; awards</h3>
+    <ul class="plain">
+      <li>Travel Fellowship, 9th Quest for Orthologs Meeting (University of Lausanne &amp; SIB) <span class="yr">· 2026</span></li>
+      <li>Professor Delbert Swart Endowed Graduate Fellowship, University of Arkansas <span class="yr">· 2025</span></li>
+      <li>Five competitive University of Arkansas research and presentation awards <span class="yr">· 2023–2026</span></li>
+      <li>Junior Research Fellowship, National Institute of Plant Genome Research, New Delhi <span class="yr">· 2018–2021</span></li>
+    </ul>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <h2>Methods &amp; Tools</h2>
+    <div class="skills">
+      <div class="card"><h3>Comparative genomics</h3><ul><li>Cactus</li><li>LASTZ</li><li>TOGA</li><li>BLAST+</li><li>MUSCLE</li><li>SAMtools</li><li>BEDtools</li></ul></div>
+      <div class="card"><h3>Assembly &amp; annotation</h3><ul><li>hifiasm</li><li>Flye</li><li>Canu</li><li>SALSA2</li><li>YaHS</li><li>Juicer / Juicebox</li><li>BUSCO</li><li>BRAKER2/3</li><li>RepeatMasker</li></ul></div>
+      <div class="card"><h3>Protein structure &amp; ML</h3><ul><li>AlphaFold2</li><li>ESMFold</li><li>ESM-2</li><li>PyTorch</li><li>Hugging Face</li><li>scikit-learn</li><li>Random forests</li><li>SVMs</li></ul></div>
+      <div class="card"><h3>Transcriptomics &amp; statistics</h3><ul><li>DESeq2</li><li>limma</li><li>STAR</li><li>Trinity</li><li>MultiQC</li><li>PCA / MDS</li><li>GLMs</li></ul></div>
+      <div class="card"><h3>Evolution &amp; populations</h3><ul><li>RAxML-NG</li><li>IQ-TREE</li><li>HyPhy</li><li>adegenet</li><li>Nextclade</li><li>iTOL</li><li>TimeTree5</li></ul></div>
+      <div class="card"><h3>Programming &amp; computing</h3><ul><li>Python</li><li>R / Bioconductor</li><li>Bash</li><li>Git</li><li>Nextflow</li><li>Singularity</li><li>SLURM HPC</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <h2>Contact</h2>
+    <p class="lead">I’m happy to talk about comparative genomics, gene gain and loss, or difficult regions of the human genome.</p>
+    <p>Department of Biological Sciences, University of Arkansas, Fayetteville, AR 72701, USA<br>
+    <a href="mailto:vlamba@uark.edu">vlamba@uark.edu</a></p>
+  </div>
+</section>
+
+</main>
+
+<footer>© 2026 Vinita Lamba</footer>
+
+</body>
+</html>
